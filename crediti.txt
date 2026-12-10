@@ -1,0 +1,231 @@
+# Crediti
+
+- Dati cartografici © OpenStreetMap contributors, licenza ODbL — https://www.openstreetmap.org/copyright
+- Personaggio provvisorio: KayKit Adventurers Character Pack (Rogue) di Kay Lousberg — CC0 — https://www.kaylousberg.com
+- Conversione 3D dei dati OSM: OSM2World — https://osm2world.org
+- Texture: ambientCG (Bricks008, Plaster002, Marble001, Concrete034, RoofingTiles010, Metal002) — CC0 — https://ambientcg.com
+- Edifici, aree verdi, boschi e muri: Database Topografico Regionale (DBTR) — © Regione Lombardia, Geoportale della Lombardia — https://www.geoportale.regione.lombardia.it
+  ATTENZIONE: licenza del singolo dataset da verificare nella sua scheda prima di distribuire il gioco
+  (il Geoportale usa, a seconda del dato, IODL 2.0 oppure licenze CC non commerciali).
+  (Solo per la vecchia mappa della piazza: USA_DBTR=0 ./tools/ricostruisci_mappa.sh li esclude.)
+- Confine comunale, strade, ferrovia, canali, parchi e usi del suolo dell'intero comune: © OpenStreetMap contributors (ODbL)
+- Recinzioni sui fronti strada, piani degli edifici e alberi nei giardini: stime procedurali (tools/prepara_comune.py)
+- Edifici riconoscibili (assets/monumenti): ricostruiti da piante DBTR/OSM; riferimenti visivi (non inclusi nel gioco):
+  foto Wikimedia Commons (CC BY / CC BY-SA, autori indicati nelle pagine dei file), voci Wikipedia e Wikidata,
+  ortofoto 2024 di Regione Lombardia (posizione di Castelletto e Torre medievale).
+- Colori di facciata: misurati su foto di strada Mapillary — © contributori Mapillary, licenza CC BY-SA 4.0 — https://www.mapillary.com (le foto non sono incluse nel gioco; token personale in ~/.config/corbetta, fuori dal progetto)
+- Colori dei tetti: misurati sull'ortofoto 2024 di Regione Lombardia
+- Pedoni: Ultimate Animated Character Pack di Quaternius — CC0 — https://opengameart.org/content/animated-characters-pack
+- Auto: KayKit City Builder Bits di Kay Lousberg — CC0 — https://github.com/KayKit-Game-Assets/KayKit-City-Builder-Bits-1.0
+
+## Riferimenti per i luoghi ricostruiti su misura (solo consultati, non inclusi nel gioco)
+- Monumento ai caduti (1922): foto "Monumentocaduti-Corbetta.JPG" di LudovicusXIV, Wikimedia Commons (pubblico dominio).
+- Laghetto e grotta del parco di Villa Ferrario: foto "Laghetto-Corbetta.JPG", Wikimedia Commons; relazione tecnica
+  "Villa Frisiani Olivares Ferrario" (Comune di Corbetta, 2018); articolo Cronaca Ossona, 18 giugno 2021.
+- Fontana di Piazza del Popolo: voce Wikipedia "Piazza del Popolo (Corbetta)".
+- Posizioni e forme: ortofoto Regione Lombardia 2024 e OpenStreetMap (fontana, statua di Nettuno, fermata, parcheggi).
+- Parco di Villa Ferrario (revisione): contorni OpenStreetMap, quota dell'acqua dal DTM 5 m di Regione Lombardia, scheda Ecomuseo Parabiago,
+  cartolina "Imbarcadero Villa Ferrario.jpg" (Commons, CC BY-SA 4.0, solo consultata).
+- Araucaria e giardino della corte di Palazzo Brentano: foto "PalBrentano-corbetta.JPG" (Wikimedia Commons, solo consultata).
+
+## Schede della caccia ai monumenti
+Testi riscritti da: Wikipedia in italiano (CC BY-SA 4.0: Corbetta e voci dei singoli monumenti), Ecomuseo Parabiago, Biblioteca di Corbetta,
+Cronaca Ossona (18/6/2021), Prima Milano Ovest (17/9/2022). La fonte è indicata in ogni scheda.
+- Interno di San Vittore: voce Wikipedia "Chiesa di San Vittore (Corbetta)" e foto Commons "interno" e "organo" (pubblico dominio), "vista interna" e
+  "altare maggiore" (CC BY-SA 4.0), solo consultate. Texture disegnate da zero (tools/genera_texture_interno.py).
+- Revisione del 27/11/2026: colonne bianche venate, luce neutra, pavimento della navata a lastre grigie con fasce bianche e tasselli neri,
+  pulpiti di legno con pannelli dipinti, affreschi di Romeo Rivetta a circa 6 x 3,2 m (scheda SIGEC ICCD3267569,
+  https://sigecweb.beniculturali.it/sigec/item/print/ICCD3267569), San Carlo e Sant'Ambrogio a chiaroscuro sotto la cantoria (Wikipedia).
+  Foto consultate anche: Chiesacolonnato-Corbetta.JPG (pubblico dominio), 5853 e 5854CorbettaSVittore.jpg (Geobia, CC BY-SA 4.0),
+  "altare di Sant'Anna" (Skukifish, CC BY-SA 4.0). Texture disegnate da zero (tools/genera_texture_sanvittore.py).
+  Stimati/schematici: figure a chiaroscuro (sagoma generica), toni degli affreschi, rosoni degli apostoli senza figure, altezza degli affreschi.
+- Cappelle laterali (27/11/2026, su richiesta dell'utente): Rosario, Sant'Anna, San Giuseppe, Crocifisso (cappella iemale) e Sacro Cuore, descritte
+  da Wikipedia e dalle schede SIGEC ICCD3271317 (altare del Crocifisso) e ICCD3267533 (volta del Rosario). POSIZIONI DEDOTTE, non documentate:
+  fasce della pianta OSM oltre le navate, San Giuseppe accanto al campanile (rifatta dopo il crollo del 1902), Sacro Cuore a nord del presbiterio.
+  Pala di Sant'Anna: RITAGLIO INCLUSO (assets/textures/interno/sv_sant_anna.png) della foto "Corbetta - chiesa di San Vittore - altare di Sant'Anna.jpg"
+  di Skukifish, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/); anche il ritaglio resta CC BY-SA 4.0.
+  Stimati: misure, statue (sagome semplici), colori dei marmi, timpano e angeli del Crocifisso; non riprodotti: affreschi delle volte e delle lunette.
+  Non costruiti: San Felice, San Nabore e le virtù a chiaroscuro (posizione non documentata).
+
+## Santuario della Beata Vergine dei Miracoli (interno ed esterno)
+- Ritagli di fotografie INCLUSI nel gioco come texture (assets/textures/interno/s_*.png), modificati (ritaglio, luminosità), licenza CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/ , da Wikimedia Commons:
+  - Geobia: 5863, 5865, 5866 e 5867CorbettaSantuarioInside.jpg (due misteri a monocromo, Madonna, Davide e Isaia, Assunta della cupola);
+  - Skukifish: SantuarioCorbetta-CappellaPietà.jpg, -CappellaS.Gottardo.jpg, -Altaremaggiore.jpg (Pietà e lunetta, San Gottardo, San Nicola).
+  Anche queste texture derivate restano CC BY-SA 4.0.
+- Solo consultati: Santuariointerno-Corbetta.JPG (CC BY 3.0), SantuarioCorbetta-Cupola.jpg, 5861 e 5869CorbettaSantuarioInside.jpg, SantuarioCorbettaFacciata.JPG;
+  Wikipedia "Santuario arcivescovile della Beata Vergine dei Miracoli"; Museo del Santuario (museosantuariocorbetta.jimdofree.com: Atrio, Chiesa di
+  San Nicolao, Presbiterio e coro, Santuario superiore); Archivio Saracchi, QuAS n. 23 (Comune di Corbetta, 2026); ortofoto 2024 di Regione Lombardia.
+- Stimati: tutte le misure (in proporzione dalle foto), percorso degli scaloni dopo l'imbocco, pilastri dell'atrio verso la piazza, posizione del vetro
+  nell'atrio, canne dell'organo in controfacciata, bracci nord e sud sotto la cupola, finestre e soffitti delle navatelle superiori.
+- Non riprodotti (nessuna immagine libera, riquadro neutro): sei degli otto misteri, Giuditta ed Ester, affresco del miracolo (Perabò), figure del tiburio,
+  quadri laterali e pale delle altre cappelle, tele di Lavagnini, rilievi e iscrizioni.
+
+## Palazzo Brentano (portico, scalone d'onore, salone del primo piano ed esterno corretto)
+- Solo consultati: pianta di Marcantonio Dal Re (1743) e foto dell'Archivio fotografico Gianni Saracchi, Comune di Corbetta (schede
+  SUP-I0240-0001240, 0001241, 0001242, 0001246); Commons: PalazzoBrentanoCorbettaScalone.jpg, InternoPalazzoBrentanoCorbetta.jpg e
+  CappellaBrentanoCorbetta.png (Skukifish, CC BY-SA 3.0), PalBrentano-corbetta.JPG (LudovicusXIV, CC BY 3.0); Wikipedia inglese "Palazzo Brentano, Corbetta".
+- Dalle fonti: posizione di portico, passaggio e vano scala (pianta sovrapposta al contorno DBTR), tre arcate vetrate fra colonne, volte, arco di testata,
+  porte del pianerottolo, balaustra con vasi, statua, volta verde, circa 21 gradini (contati), altezze della facciata (in proporzione ai 16,5 m del DBTR).
+- Stimati: 6 gradini esterni e 6 nel passaggio, misura dei gradini, profondità del pianerottolo (2,8 m), altezza della volta dello scalone, altezza delle
+  torrette, statua (soggetto non identificabile), disegno delle volute (semplificato), testata sud del portico, altezze delle ali basse (invariate).
+- Salone del primo piano: foto del 2012 (InternoPalazzoBrentanoCorbetta.jpg); posizione sopra il portico confermata da un abitante (24/11/2026). Dedotti:
+  seconda rampa (disegnata nella pianta del 1743), anticamera e corridoio di raccordo, quota del salone (9 m), parete sud. Stampe non leggibili: fogli neutri.
+- Dal 29/11/2026, su richiesta dell'utente: le due rampe stanno in un solo vano con una volta comune alta quanto i due piani (cornice a 13,6 m
+  come il salone); la seconda rampa torna indietro accanto alla prima ed è larga come lei (3,9 m, pozzo di 0,7 m); anticamera e corridoio nello stile del
+  salone (palladiana, cornici, volta verde con stucchi, lampadario). Tolte la porta a destra del pianerottolo e la balaustra a conchiglia della foto 0001240.
+  In cima alle scale un pianerottolo (non un corridoio) lungo tutto il lato del vano, con la porta dell'anticamera. Arredi dell'anticamera
+  inventati e generici d'epoca (nessuna fonte): consolle con specchiera, canapè, sedie, cassapanca, tappeto, stampe neutre, busto, vaso.
+- Torrette spostate a 18,5 m dall'asse (pianta e foto concordano).
+- Non riprodotti: altre sale, cappella e affreschi (Cucchi, Porta, Borroni, Bortoloni, Sassi): posizione non documentata.
+
+## Villa Borri Manzoli (portico, sei ambienti, ingresso ed esterno corretto)
+- Solo consultati, nessuna immagine o dato inclusi: foto e tour virtuale del sito ufficiale villamanzoli.it (tour di Matrimonio.com su Matterport), visti nel
+  browser il 24/11/2026; sharry.land "Villa Borri Manzoli"; Wikipedia "Villa Borri Manzoli". Texture disegnate da zero (tools/genera_texture_ville.py).
+- Dalle fonti: ordine, porte e misure delle sale (pianta del tour, 13,28 m misurati = 280 pixel), agganciate al contorno DBTR; colori, camini, specchi, pianoforte,
+  colonne, nicchie con statue, pavimenti e soffitti; portico e loggia al centro della corte; corpo centrale più alto delle ali; intonaco rosato verso il giardino.
+- Stimati: altezze (cornici 4,1-4,3 m, piani 5,6 + 3,6 + 1,8), misure degli archi e profondità delle volte del portico, finestre dell'ala est, pronao, arredo minuto.
+- Semplificati: bassorilievi, trofei, volte dipinte, statue (quale sia Diana e quale Cerere non è noto), effigie di Filippo Maria Visconti, stemmi dell'Orangerie.
+- Non riprodotti: stanze di servizio viste solo in pianta, piano superiore, altana sul tetto, sala degli stemmi (posizione non trovata).
+
+## Villa Pisani Dossi (spostata nella posizione vera, interno ed esterno rifatti)
+- CORREZIONE: prima era sul lato est di via Mussi (nodo OpenStreetMap approssimato). La posizione giusta, sul lato ovest, viene dalla scheda SIGECweb ICCD13909706
+  (via F. Mussi 38, punto 45.46638 N 8.91908 E, pianta a U), dalla foto della facciata, dal sito ufficiale ("la corte si apre a ovest sul giardino") e dall'ortofoto 2024.
+- Solo consultati, nessuna immagine inclusa: casapisanidossi.it (ambienti, metri quadri, foto); G. Perani, MDCCC 1800 12 (2023); Archivio Saracchi SUP-I0240-0001230/1231;
+  Commons VillaDossi-Corbetta.JPG (LudovicusXIV, CC BY 3.0). Texture disegnate da zero (tools/genera_texture_ville.py).
+- Dalle fonti: portico a cinque archi, androne, portone ogivale, canna fumaria, finestre; nomi, superfici, pavimenti, camini, colori, fregi e porte delle sei sale.
+- Dedotti: ordine delle sale (porte e finestre nelle foto), larghezze (dai metri quadri), altezza 4,2 m, posizione esatta delle finestre sulla strada.
+- Semplificati: fregi, stemmi, cariatidi, dipinti e stampe (motivi generici), reperti. Della saletta rossa mancano il camino e le pareti non fotografate.
+- Non riprodotti: scalone rosso, sale C ed E del museo e biblioteca (posizione non documentata), portico del falegname nell'ala sud, piano nobile, loggia.
+
+## Villa Frisiani Mereghetti (esterno rifatto in sette corpi; portico, scalone, ala quattrocentesca)
+- Fonti aperte: Wikipedia "Villa Frisiani Mereghetti" (stanze); Comune di Corbetta, luoghi/3307231; Commons VillaMaggi-Corbetta.JPG e StanzadellaFortuna-... (CC BY-SA 3.0, solo consultate);
+  contorni DBTR e ortofoto 2024 di Regione Lombardia. Pro Loco "VisitaCorbetta" (archivio web, 2018): lo scalone unisce il portico all'ala di ponente.
+- Solo consultati, nessuna immagine inclusa: casaestyle.it (foto dal drone e degli interni, diritti riservati); siti ufficiali archiviati (2010, 2017); Parco Naviglio;
+  Archivio Saracchi SUP-I0240-0001224/1225/1226/1227. Texture disegnate da zero (tools/genera_texture_frisiani.py), figure generiche.
+- Dedotto: posizione delle stanze dell'ala, dalle finestre (foto dal drone e foto interne), dalle porte e dai comignoli; nomi "Stanza degli Dei" e "Stanza dei Paesaggi"
+  attribuiti confrontando foto e descrizioni; scalone nella campata a ovest del portico. Stimato: misure e verso delle rampe, soffitto piano del portico, vestibolo,
+  scala interna dell'ala, profondità delle stanze, porta diretta fra Paesaggi e sala del camino, altezze dei corpi minori, finestre sul retro.
+- Non costruito perché senza posizione o senza foto: salone centrale (100 mq) e tre sale al piano terra, studiolo della Provvidenza, Stanza della Fortuna, Mitologia, Muse, Animali,
+  Stemmi, Caccia, Allegorie; cantine. Vani moderni e arredi privati degli appartamenti non riprodotti.
+
+## Villa Pagani Della Torre (esterno rifatto; portico d'ingresso con graffiti, terrazza, scalinata, veranda curva)
+- Fonti aperte: Commons VillaPaganiCorbetta2.jpg (Skukifish, CC BY-SA 3.0) e VillaPagani-Corbetta.jpg (LudovicusXIV, CC BY 3.0), solo consultate; Wikipedia "Villa Pagani Della Torre"
+  (CC BY-SA 4.0); DBTR, ortofoto Regione Lombardia 2024. Diritti riservati, solo consultate: corbettaonline.it (foto del Comune, 2000), Archivio Saracchi SUP-y5040-0000020, sharry.land.
+- Texture disegnate da zero (tools/genera_texture_pagani.py). I due graffiti hanno soggetto e impianto delle fonti (duello; armato con valletti fra arco e lesene), NON il disegno originale.
+- Stime: facciate ovest e nord (nessuna foto, finestre ripetute dal resto), altezze +-4%, fascia a racemi al posto dei grifoni dorati, disegno dei fregi, scaletta della veranda (larghezza),
+  attribuzione dei due graffiti alle pareti (dedotta dalle foto).
+- Mancano: interni (Vulcano nella fucina, Il progresso, pareti a motivi, vetrate, camino: nessuna pianta o foto), dipendenze a torre agli angoli della cinta, abbeveratoio (posizione ignota).
+
+## Municipio - Villa Frisiani Olivares Ferrario (loggia corretta; portico, atrio, scalone, loggiato)
+- Fonti: Comune di Corbetta, relazione tecnica "Villa Ferrario" (novembre 2018) e luoghi/3307267; Commons VillaFerrario-Corbetta.JPG e Villa Frisiani Olivares Ferrario, Corbetta, Italia.jpg
+  (LudovicusXIV, CC BY 3.0, solo consultate); Archivio Saracchi SUP-I0240-0001233, SUP-y5040-0000001; LombardiaBeniCulturali MI230-00055 (estratti); sharry.land; Parco Naviglio.
+- Misure del fronte dalla foto frontale in scala sul DBTR. Stime: profondità del portico (3,6 m) e dell'atrio, verso e misure delle rampe dello scalone, disegno e disposizione delle
+  Quattro Stagioni, porta verso il parco, cancello di ferro, porte del loggiato. Mancano: salone (sala della giunta), uffici con i quattro camini e graffiti, pilastri con statue del cancello su via Cattaneo (posizione non misurabile).
+## Villa Massari (esterno rifatto in cinque corpi; esedra, portico, salone d'onore)
+- Fonti: villamassari.it (storia, ambienti, nozze: diritti riservati, solo consultate); Commons 5841/5842CorbettaVillaMassari.jpg (Geobia, CC BY-SA 4.0, solo consultate);
+  Archivio Saracchi SUP-I0240-0001229; sharry.land; Parco Naviglio; DBTR, ortofoto 2024. Texture disegnate da zero (tools/genera_texture_massari.py). Arredi e quadri non riprodotti.
+- Stime: profondità del portico e del salone, volte del portico, finestre dei corpi laterali, altezze (+-5%), posizione del camino sulla parete ovest (dedotta dalla foto), disegno dei dipinti.
+  Il cancello, in realtà chiuso, nel gioco è aperto. Mancano: sale del ristorante, salone a capriate, sala del cancello di legno, scalone, cantine, pagoda (posizione non collocata).
+- Tolta una recinzione generata che sbarrava il cancello (tools/prepara_comune.py, RECINZIONI_ASSENTI).
+
+## Attività commerciali (posizione e tipo veri, NOMI INVENTATI)
+- Posizioni e tipi: OpenStreetMap (ODbL, (c) contributori OpenStreetMap); Overture Maps Foundation, Places 2026-11-18 (CDLA-Permissive-2.0; solo affidabilità >= 0,75 e non chiuse);
+  numeri civici: ANNCSU tramite Overture Addresses / OpenAddresses (CC BY 4.0).
+- I nomi sono di fantasia e non si riferiscono a imprese reali; confrontati con i nomi veri del comune presenti nelle fonti (nessuna parola caratteristica in comune). Somiglianze con imprese di altri luoghi sono casuali.
+- Stime: larghezza e aspetto delle vetrine, colori, tende, punto esatto sulla facciata (muro verso strada più vicino al civico). Le attività senza civico o muro riconoscibile non sono state collocate.
+
+## Mappa del gioco
+- Immagine e nomi delle vie generati da tools/genera_mappa.py con dati OpenStreetMap (ODbL, (c) contributori OpenStreetMap), DBTR Regione Lombardia e piante dei monumenti. Coordinate WGS84 (precisione circa 1 m).
+
+## Via Filippo Turati (58 corpi ricostruiti uno per uno, giardini, alberi, recinzioni)
+- Fonti: DBTR Regione Lombardia (piante); ortofoto Regione Lombardia 2024 a 10 cm (tetti, colori, pannelli, balconi sul lato sud, giardini, alberi, edifici nuovi o demoliti); civici ANNCSU
+  (OpenAddresses, CC BY 4.0). Civico 35: foto dell'annuncio Tecnocasa 61157649 (diritti riservati, solo consultate). Annunci letti solo come testo: 9 (villa a schiera), 16, 39.
+- Corretti rispetto ai dati: civici 6-8 mancanti, civico 20 nuovo (DBTR superato), box a un piano che erano case, condomini 35 e 39 a sei livelli, casa inesistente tolta davanti al 40.
+- Stime: altezze (ombre e inclinazione dell'ortofoto, tarate sul 35: +-1 piano), finestre, porte, colori dei lati non visibili dall'alto, tipo di recinzioni, specie degli alberi, balconi del 39 e altri lati nord.
+- Nessuna foto di strada aperta della via (Mapillary, Panoramax: nessun risultato; portali immobiliari non accessibili; KartaView non raggiungibile).
+
+## Piazzetta Pio IV (davanti al Santuario)
+- Fonti: Wikipedia "Piazzetta Pio IV" (CC BY-SA 4.0: rizzata settecentesca a ciottoli bianchi e neri, monogramma di Maria davanti al museo); foto Mapillary 2017 (CC BY-SA 4.0, solo consultate);
+  Commons 5847CorbettaSantuario.jpg (Geobia, CC BY-SA 4.0) e SantuarioCorbettaFacciata.JPG (LudovicusXIV, CC BY 3.0), solo consultate; DBTR (contorni), ortofoto 2024 a 8 cm (disegni a terra, paracarri).
+- Texture disegnate da zero (tools/genera_texture_piazzetta.py): schema delle fonti, non il disegno esatto della rizzata e dei mosaici.
+- Stime: posizione di alcuni paracarri e del lampione (+-2 m), passo delle finestre, facciata dell'isolato a ovest (nessuna foto: solo colore neutro e due piani), altezze delle case a due piani.
+- Nota: la facciata del Santuario nel gioco è larga circa 17 m (contorno OSM), DBTR e ortofoto indicano circa 14 m.
+
+## Supermercati visitabili (27/11/2026)
+- Piante dei capannoni: DBTR Regione Lombardia; un capannone più recente del DBTR dal contorno OpenStreetMap (ODbL). Posizione degli ingressi e
+  misure delle sale STIMATE dall'ortofoto 2024 (Regione Lombardia) e dai punti OSM/Overture Maps (CDLA) delle attività; nessuna pianta interna pubblicata.
+- Interni tipici (casse, frutta e verdura, corsie, banchi frigo), non quelli veri. Nomi INVENTATI, nessun marchio, logo o prodotto delle catene (i colori degli edifici sono quelli delle foto).
+  Texture disegnate da zero (tools/genera_texture_supermercati.py).
+- Supermercati al piano terra dei condomini (29/11/2026): visitabili. Il condominio resta quello del mondo; si tolgono solo la facciata
+  davanti alla vetrina e il volume della sala (tools_godot/taglia_mondo.gd, "vani" in supermercati.json). Larghezza della vetrina dalla
+  posizione del negozio sul muro (5 m, i negozi vicini sono a 5 m); misure delle sale STIMATE (il rettangolo più grande dentro la pianta,
+  fuori dai cortili: 16 x 30 m e 14 x 16 m).
+- Esterni (29/11/2026, richiesta dell'utente): ogni supermercato ha un aspetto proprio (stile in tools/prepara_supermercati.py). Dalle foto
+  Mapillary (CC BY-SA 4.0) 1494374931933033 e 2965408400474131: Lidl con pareti bianche, fascia grigia con griglie, torretta d'ingresso sul lato
+  corto ovest e parcheggio sul tetto (cartello "parcheggio al piano superiore"); 1569176294635073: Esselunga rossa con fasce bianche e corpo
+  d'ingresso a frontone con oblò. Ingressi di Lidl ed Esselunga spostati di conseguenza. Eurospin, Penny e Aldi: nessuna foto della facciata,
+  colori e forme STIMATI (tetti dall'ortofoto 2024). Nessun logo; insegne con i nomi inventati. Stalli, lampioni e rampa del tetto Lidl stimati
+  (rampa non costruita). Pensiline, depositi dei carrelli e rastrelliere: tipici, posizioni stimate.
+
+## Facciate del centro (dicembre 2026, in corso)
+- Metodo: tools/rilievo_facciate.py raddrizza le foto di strada in prospetti metrici (omografia; scala dall'altezza di gronda misurata nel gioco);
+  dati in assets/comune/facciate.json, disegnati da scripts/edifici/facciate.gd sopra i muri generici. Foto Mapillary 2017 — © contributori Mapillary,
+  CC BY-SA 4.0 — solo consultate, non incluse nel gioco.
+- Casa all'angolo via della Madonna / corso Garibaldi, lato nord: Mapillary 189785012993124. Tratto u 10-20 m rilevato (finestre, porta-vetrina con
+  sopraluce, finestra, porta ad arco di mattoni, pluviale); tratto u 0-10 nascosto dal Santuario: aperture STIMATE (stesso passo), in attesa di foto.
+  La posizione della foto è imprecisa: il lato letto è dedotto dal punto in cui il Santuario copre la vista. Lo smusso d'angolo ha ora una finestra
+  al posto dell'arco (era la stessa porta letta due volte).
+- Fondo di via Verdi (lato ovest su via Mazzini, z -254,5..-241): foto Mapillary 2017 n. 16 e 21 del percorso di via Verdi, quasi frontali;
+  scala dal rapporto fra le due foto (10 m di distanza lungo la via) e dalla focale: porta e vetrina con tende verdi, vetrina ad arco con cornice di
+  pietra, lampioncino, finestra con persiane chiuse e architrave di legno, finestre del primo piano (una chiusa, una aperta), pluviali, zoccolo.
+  Posizioni ±0,2 m; larghezza della porta dalla foto 21 (nella 16 è in parte coperta). Gronda a 6,5 m (il muro generico scende fino a 5,0).
+  Sostituisce il lato su via Mazzini di piazzetta.gd (aveva 3 elementi su 5).
+- Via del Crocefisso, lato sud prima della curva verso la piazza (casa con portone in cornice di pietra): Mapillary 2017 foto n. 52 del percorso;
+  posizioni dal punto di fuga di davanzali e linea di terra (focale 0,914). SCALA ASSUNTA: davanzali del primo piano a 4,4 m. Tratto u 0-18,6 rilevato,
+  u 18,6-27 senza foto. Blocco portato da 3 a 2 piani e colorato (EDIFICI_FORZATI): anche gli altri lati del blocco, non fotografati, sono ora a 2 piani.
+  Insegna dell'attività senza scritte; le vetrine generiche di negozi.gd non vengono disegnate sui tratti rilevati.
+- Nessuna foto libera di Piazza del Popolo e dell'inizio di Corso Garibaldi (Mapillary, KartaView, Panoramax, Commons): facciate in attesa
+  delle foto dell'utente (mappa a riquadri ~/mappa_facciate_fase1.png).
+
+## Albergo (nel gioco "Albergo Buonanotte", nome inventato) - dicembre 2026
+- Pianta: OSM way 235751001 (stella a otto punte); tetti a falde e lucernario centrale: ortofoto Regione Lombardia 2024.
+- Esterno: foto Mapillary 2026 (CC BY-SA 4.0, solo consultate) della testata nord-ovest: intonaco rosa salmone, vetrate, fasce scure, gronde profonde.
+  STIME: finestre degli altri lati (passo regolare), posizione dell'ingresso (lato sud), piano mansardato e balconi non rifatti, lucernario esterno non disegnato.
+- Interno TIPICO, NON DOCUMENTATO (nessuna foto libera): dalle recensioni pubbliche solo hall e bar curati, arredi di lusso fine anni '80, colazione
+  a buffet, camere grandi con vasca, reception 24 ore, sala congressi. Disposizione di atrio, galleria, scala, reception, bar, salotto, zona colazioni
+  e camera, colori e arredi: inventati in quello stile.
+
+## Cimitero di Corbetta (via IV Novembre) - dicembre 2026
+- Fonti: OSM way 58169717 (contorno, Wikidata Q89122662); DBTR Regione Lombardia (piante di cappelle, colombari, rotonda, ingresso);
+  ortofoto Regione Lombardia 2024 a 0,1 m (tools/prepara_cimitero.py, cache in build/fonti_cimitero). Nessuna foto da terra libera
+  (Commons, Mapillary, Panoramax: zero); Archivio Saracchi SUP-SWDV1-0002314 (cappella Pisani Dossi: solo descrizione, non collocata).
+- Misurato dall'alto: muro di cinta (lati OSM spostati sui fronti esterni delle cappelle DBTR), altezze dalle ombre (cappelle 4-7 m,
+  colombari 5-8 m, rotonda ~9 m; dove l'ombra non si legge: altezza tipica), forma e colore dei tetti, 8 blocchi di loculi recenti
+  (assenti dal DBTR, letti a mano), ~3.100 tombe una per una (posizione, direzione della fila, colore visto dall'alto), cipressi
+  del prato (40 cipressi) e 20 alberi, colore del terreno. Tombe in ombra piena o a meno di 1,5 m dagli edifici non riconosciute.
+- TIPICO, NON DOCUMENTATO: facciate delle cappelle (pietra chiara, porta di ferro o bronzo, croce), lastre dei loculi, colore dei muri,
+  altezza delle lapidi, forma del cancello d'ingresso e della rotonda, pilastri del portico curvo.
+
+## Piazza delle Giostre - dicembre 2026
+- Piazza vuota (sempre presente): contorno, pista ovale e campo interno = DBTR Regione Lombardia (aree pavimentate);
+  viale centrale, fascia pedonale, aiuola e alberi = ortofoto Regione Lombardia 2021 (piazza senza fiera), colori dalla stessa foto
+  (tools/prepara_giostre.py). Filare di alberi sul lato est: posizioni dalle ombre, passo regolare STIMATO dove le chiome si confondono.
+- Fiera (tasto J per mostrarla o toglierla; opzione --senza_giostre): 30 attrazioni e banchi nella posizione, ingombro e colore
+  dell'ortofoto 2024, scattata con la fiera montata. Forme TIPICHE, NON DOCUMENTATE (nessuna foto da terra): giostre a bracci,
+  caroselli a seggiolini, tagadà, trenino a montagnetta, autoscontro, tappeti elastici, gonfiabile, casa lunga, banchi e roulotte;
+  altezze, decorazioni, lampadine e movimenti sono inventati.
+
+## Il Sindaco e i suoi incarichi - dicembre 2026
+- Personaggio INVENTATO, senza nome: non rappresenta nessun sindaco vero di Corbetta. Sta nel cortile del Municipio, davanti all'arco
+  centrale del portico (posizione scelta, non documentata). Modello "Suit_Male" della raccolta Quaternius (già usata per i passanti);
+  fascia tricolore costruita nel gioco secondo l'uso italiano: dalla spalla destra al fianco sinistro, verde verso il collo, fiocco con nappe d'oro.
+- Incarichi (assets/comune/incarichi.json): storie INVENTATE ambientate in luoghi veri già presenti nel gioco (San Vittore, parco di
+  Villa Ferrario, Santuario, Monumento ai caduti, biblioteca, piazza delle Giostre, cimitero); forno, fiorista e albergo hanno i nomi
+  inventati del gioco. Tasto E per parlare, B nasconde la freccia dell'obiettivo; progressi salvati, R alla fine per ricominciare.
+
+## Versione web (browser di PC e smartphone)
+- Esportata con il modello web di Godot 4.7.2 (senza thread, grafica "Compatibility"/WebGL 2); pagina di avvio tools/web/shell.html.
+- Comandi a tocco per telefono e tablet: scripts/ui/comandi_touch.gd (levetta virtuale, trascinamento per la visuale, tasti).
+- Font di riserva per i simboli (frecce, spunte) nel browser: Adwaita Sans (GNOME, SIL Open Font License 1.1) e
+  Noto Sans Symbols 2 (Google, SIL Open Font License 1.1), in assets/fonts.

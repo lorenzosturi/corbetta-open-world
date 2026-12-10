@@ -1,0 +1,28 @@
+{
+ "versione": "15604b1f52",
+ "dimensione": 47732164,
+ "pezzi": [
+  {
+   "nome": "pacchetto-15604b1f52-0.bin",
+   "dimensione": 47185920
+  },
+  {
+   "nome": "pacchetto-15604b1f52-1.bin",
+   "dimensione": 546244
+  }
+ ],
+ "resto": [
+  {
+   "nome": "resto-d9fcff268f-1.pck",
+   "dimensione": 17875908
+  },
+  {
+   "nome": "resto-8d879ed7b4-2.pck",
+   "dimensione": 21602660
+  },
+  {
+   "nome": "resto-69a1c0964b-3.pck",
+   "dimensione": 10967044
+  }
+ ]
+}

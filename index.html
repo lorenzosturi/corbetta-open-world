@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#263c78">
+<title>Corbetta Open World</title>
+<style>
+:root { --blu: #263c78; --oro: #f2c46b; --testo: #f4f1ea; }
+html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #0d1426; color: var(--testo);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; touch-action: none; -webkit-user-select: none; user-select: none; }
+#canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; outline: none; }
+#canvas:focus { outline: none; }
+#avvio { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px;
+  background: radial-gradient(ellipse at center, rgba(38,60,120,.82), rgba(10,16,34,.96)), url("index.png") center/cover no-repeat;
+  z-index: 10; overflow-y: auto; box-sizing: border-box; }
+.scheda { max-width: 560px; width: 100%; text-align: center; }
+h1 { font-size: clamp(1.7rem, 6vw, 2.8rem); margin: 0 0 .3em; letter-spacing: .02em; }
+h1 span { color: var(--oro); }
+p { margin: .5em 0; line-height: 1.45; font-size: clamp(.9rem, 2.6vw, 1.05rem); opacity: .92; }
+#gioca { margin: 1.1em 0 .6em; font-size: 1.35rem; font-weight: 700; padding: .75em 2.6em; border: 0; border-radius: 999px;
+  background: var(--oro); color: #1b2440; cursor: pointer; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+#gioca:disabled { opacity: .55; cursor: default; }
+#barra { width: 100%; height: 12px; border-radius: 6px; background: rgba(255,255,255,.15); overflow: hidden; margin: 1em 0 .4em; display: none; }
+#barra div { height: 100%; width: 0; background: var(--oro); transition: width .2s; }
+#stato { min-height: 1.4em; font-size: .95rem; white-space: pre-line; }
+.comandi { display: grid; grid-template-columns: 1fr 1fr; gap: .4em 1em; text-align: left; font-size: .85rem; opacity: .85;
+  margin-top: 1em; background: rgba(0,0,0,.25); padding: .8em 1em; border-radius: 10px; }
+.comandi b { color: var(--oro); font-weight: 600; }
+.piccolo { font-size: .78rem; opacity: .7; }
+.piccolo a { color: var(--oro); }
+#ruota { position: fixed; inset: 0; z-index: 20; display: none; align-items: center; justify-content: center; text-align: center;
+  background: #0d1426; padding: 24px; font-size: 1.2rem; }
+#ruota .icona { font-size: 3.5rem; display: block; margin-bottom: .3em; animation: gira 2s ease-in-out infinite; }
+@keyframes gira { 0%, 30% { transform: rotate(0); } 60%, 100% { transform: rotate(90deg); } }
+@media (orientation: portrait) and (pointer: coarse) { body.in-gioco #ruota { display: flex; } }
+@media (pointer: coarse) { .solo-pc { display: none; } }
+@media (pointer: fine) { .solo-tel { display: none; } }
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+<canvas id="canvas" tabindex="0">Il tuo browser non supporta il canvas HTML5.</canvas>
+
+<div id="avvio">
+  <div class="scheda">
+    <h1>Corbetta <span>Open World</span></h1>
+    <p>Esplora tutto il comune di Corbetta: piazze, chiese, ville, il Santuario e le vie del paese.</p>
+    <button id="gioca" disabled>Carico…</button>
+    <div id="barra"><div></div></div>
+    <div id="stato"></div>
+    <div class="comandi solo-pc">
+      <div><b>W A S D</b> cammina</div><div><b>Mouse</b> guarda intorno</div>
+      <div><b>Spazio</b> salta · <b>Shift</b> corri</div><div><b>E</b> parla / leggi</div>
+      <div><b>Tab</b> mappa · <b>M</b> diario</div><div><b>F</b> volo · <b>V</b> visuale</div>
+      <div><b>Esc</b> libera il mouse</div><div><b>G</b> qualità grafica</div>
+    </div>
+    <div class="comandi solo-tel">
+      <div><b>Pollice sinistro</b> cammina (spingi a fondo per correre)</div><div><b>Pollice destro</b> trascina per guardare</div>
+      <div><b>Due dita</b> avvicina / allontana</div><div><b>Tasti a destra</b> salta, azione, mappa…</div>
+    </div>
+    <p class="piccolo" id="peso"></p>
+    <p class="piccolo">Dati cartografici © contributori di <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> (ODbL) e Regione Lombardia. <a href="crediti.txt" target="_blank">Crediti e fonti</a></p>
+  </div>
+</div>
+<div id="ruota"><div><span class="icona">📱</span>Gira il telefono in orizzontale</div></div>
+
+<script src="index.js"></script>
+<script>
+(function () {
+  const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":47732164,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  const GODOT_THREADS_ENABLED = false;
+  const CACHE = 'corbetta-pacchetto';
+  const avvio = document.getElementById('avvio');
+  const gioca = document.getElementById('gioca');
+  const barra = document.getElementById('barra');
+  const riempi = barra.firstElementChild;
+  const stato = document.getElementById('stato');
+  const peso = document.getElementById('peso');
+  const tocco = window.matchMedia('(pointer: coarse)').matches;
+  const mb = (n) => (n / 1048576).toFixed(0) + ' MB';
+  // Telefono: Godot disegnerebbe a devicePixelRatio (2,5-3: circa 2400x1080 pixel), troppo per la sua scheda grafica.
+  // Con 1 disegna alla risoluzione "CSS" dello schermo (circa 6 volte meno pixel); le scritte sono un po' meno nitide.
+  if (tocco) { try { window.devicePixelRatio = 1; } catch (e) { /* non modificabile: pazienza */ } }
+  let manifesto = null;
+  let progressoMotore = 0;
+  let totaleMotore = (GODOT_CONFIG.fileSizes || {})[GODOT_CONFIG.executable + '.wasm'] || 0;
+  let progressoPacchetto = 0;
+  let fase = 'pagina';            // in che momento siamo: compare nel messaggio d'errore
+  const ultimi = [];              // ultime righe d'errore del motore, per capire cosa è successo
+  const ricorda = (t) => { ultimi.push(String(t).slice(0, 300)); if (ultimi.length > 4) ultimi.shift(); };
+
+  function errore(t) {
+    console.error(t);
+    const pila = t && t.stack ? String(t.stack).split('\n').slice(0, 6).join('\n') : '';
+    const memoria = navigator.deviceMemory ? ' · memoria del dispositivo ~' + navigator.deviceMemory + ' GB' : '';
+    stato.textContent = 'Errore: ' + (t && t.message ? t.message : t) + '\nRicarica la pagina per riprovare.'
+      + '\n\n(momento: ' + fase + memoria + ')' + (pila ? '\n' + pila : '') + (ultimi.length ? '\n' + ultimi.join('\n') : '');
+    stato.style.fontSize = '.75rem'; stato.style.userSelect = 'text'; stato.style.webkitUserSelect = 'text';
+    avvio.style.display = 'flex'; document.body.classList.remove('in-gioco');
+    gioca.disabled = false; gioca.textContent = 'Riprova'; gioca.onclick = () => location.reload();
+  }
+  function aggiorna() {
+    const tot = totaleMotore + (manifesto ? manifesto.dimensione : 0);
+    const fatto = progressoMotore + progressoPacchetto;
+    if (tot > 0) {
+      riempi.style.width = Math.min(100, 100 * fatto / tot).toFixed(1) + '%';
+      stato.textContent = 'Scarico il gioco… ' + mb(fatto) + ' di ' + mb(tot);
+    }
+  }
+
+  const mancano = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
+  if (mancano.length) {
+    stato.textContent = 'Questo browser non può avviare il gioco (manca: ' + mancano.join(', ') + ').\nProva con Chrome, Firefox, Edge o Safari aggiornati.';
+    gioca.textContent = 'Non disponibile';
+    return;
+  }
+
+  const engine = new Engine(Object.assign({}, GODOT_CONFIG, {
+    onProgress: (c, t) => { progressoMotore = c; if (t) totaleMotore = t; aggiorna(); },
+    onPrintError: (...a) => { console.error(...a); ricorda(a.join(' ')); },
+    // ultime righe stampate dal gioco, lette dalle prove automatiche (tools/prove/bench_firefox.py)
+    onPrint: (...a) => { console.log(...a); const r = window.registroGodot = window.registroGodot || []; r.push(a.join(' ')); if (r.length > 300) r.shift(); },
+  }));
+
+  fetch('pacchetto.json', { cache: 'no-store' }).then((r) => r.ok ? r.json() : null).catch(() => null).then((m) => {
+    manifesto = m;
+    const tot = totaleMotore + (m ? m.dimensione : (GODOT_CONFIG.fileSizes || {})[GODOT_CONFIG.executable + '.pck'] || 0);
+    const resto = m && m.resto ? m.resto.reduce((a, p) => a + p.dimensione, 0) : 0;
+    peso.textContent = 'Il primo avvio scarica circa ' + mb(tot) + (resto ? ' (le zone lontane, altri ' + mb(resto) + ', arrivano mentre giochi)' : '')
+      + '; meglio con il Wi-Fi. Le volte dopo il gioco resta salvato nel browser.';
+    gioca.disabled = false;
+    gioca.textContent = 'Gioca';
+  });
+
+  // Apre la cache del browser e toglie i file delle versioni vecchie.
+  let cacheAperta = null;
+  async function apriCache(m) {
+    if (cacheAperta) return cacheAperta.c;
+    let cache = null;
+    try { cache = await caches.open(CACHE); } catch (e) { cache = null; }
+    if (cache) {
+      const nomi = m.pezzi.concat(m.resto || []).map((p) => p.nome);
+      try {
+        for (const req of await cache.keys()) {
+          if (!nomi.some((n) => req.url.endsWith('/' + n))) await cache.delete(req);
+        }
+      } catch (e) { /* niente */ }
+    }
+    cacheAperta = { c: cache };
+    return cache;
+  }
+
+  // Scarica una serie di pezzi direttamente in un unico buffer; ogni pezzo resta nella cache del browser.
+  // avanza(n) riceve i byte arrivati finora.
+  async function scarica(pezzi, dimensione, cache, avanza) {
+    const buf = new Uint8Array(dimensione);
+    let pos = 0;
+    for (const p of pezzi) {
+      const inizio = pos;
+      let r = cache ? await cache.match(p.nome).catch(() => null) : null;
+      if (r) {
+        const b = new Uint8Array(await r.arrayBuffer());
+        buf.set(b, pos); pos += b.length; avanza(pos);
+      } else {
+        let tentativi = 0;
+        for (;;) {
+          try {
+            r = await fetch(p.nome);
+            if (!r.ok) throw new Error('scaricamento di ' + p.nome + ' fallito (' + r.status + ')');
+            const lettore = r.body.getReader();
+            for (;;) {
+              const { done, value } = await lettore.read();
+              if (done) break;
+              buf.set(value, pos); pos += value.length; avanza(pos);
+            }
+            break;
+          } catch (e) {
+            pos = inizio; avanza(pos);
+            if (++tentativi >= 4) throw e;
+            stato.textContent = 'Connessione interrotta, riprovo…';
+            await new Promise((ok) => setTimeout(ok, 1500 * tentativi));
+          }
+        }
+        if (cache) {
+          try { await cache.put(p.nome, new Response(buf.slice(inizio, pos))); } catch (e) { /* spazio esaurito: pazienza */ }
+        }
+      }
+      if (pos - inizio !== p.dimensione) throw new Error('pezzo ' + p.nome + ' incompleto');
+    }
+    return buf;
+  }
+
+  async function scaricaPacchetto(m) {
+    const cache = await apriCache(m);
+    return scarica(m.pezzi, m.dimensione, cache, (n) => { progressoPacchetto = n; aggiorna(); });
+  }
+
+  // Zone lontane: dopo l'avvio, un pacchetto alla volta (dal più vicino alla partenza). Ognuno viene scritto
+  // nel file system del gioco in /corbetta_resto insieme a stato.json; scripts/sistemi/mondo.gd lo carica.
+  async function scaricaResto(m) {
+    const resto = m.resto || [];
+    if (!resto.length) return;
+    const totale = resto.reduce((a, p) => a + p.dimensione, 0);
+    const pronti = [];
+    let fatto = 0;
+    let ultimo = 0;
+    const scrivi = (extra) => {
+      const testo = JSON.stringify(Object.assign({ fatto: fatto, totale: totale, pronti: pronti }, extra || {}));
+      try { engine.copyToFS('/corbetta_resto/stato.json', new TextEncoder().encode(testo).buffer); } catch (e) { console.error(e); }
+    };
+    try {
+      const cache = await apriCache(m);
+      scrivi();
+      for (const p of resto) {
+        const base = fatto;
+        let buf = await scarica([p], p.dimensione, cache, (n) => {
+          fatto = base + n;
+          if (Date.now() - ultimo > 500) { ultimo = Date.now(); scrivi(); }
+        });
+        engine.copyToFS('/corbetta_resto/' + p.nome, buf.buffer);
+        buf = null;
+        fatto = base + p.dimensione;
+        pronti.push(p.nome);
+        scrivi();
+      }
+    } catch (e) {
+      console.error(e);
+      scrivi({ errore: String(e && e.message ? e.message : e) });
+    }
+  }
+
+  gioca.onclick = async () => {
+    gioca.disabled = true;
+    gioca.textContent = 'Avvio…';
+    barra.style.display = 'block';
+    if (tocco) {        // telefono: schermo intero e orizzontale
+      try { await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch (e) { /* iPhone: non disponibile */ }
+      try { await screen.orientation.lock('landscape'); } catch (e) { /* non supportato */ }
+    }
+    try {
+      const exe = GODOT_CONFIG.executable;
+      window.addEventListener('error', (ev) => ricorda(ev.message));
+      window.addEventListener('unhandledrejection', (ev) => ricorda(ev.reason && ev.reason.message ? ev.reason.message : ev.reason));
+      if (manifesto) {
+        fase = 'scaricamento';
+        const motore = engine.init(exe);
+        let pacchetto = await scaricaPacchetto(manifesto);
+        fase = 'motore'; await motore;
+        fase = 'copia del pacchetto';
+        // .buffer (ArrayBuffer) e non il Uint8Array: preloadFile usa il file come chiave di fileSizes e un Uint8Array
+        // da 216 MB trasformato in testo supera il limite di Chrome ("Invalid string length").
+        await engine.preloadFile(pacchetto.buffer, exe + '.pck');
+        pacchetto = null;   // il motore ne fa la sua copia: questa non serve più (sul telefono la memoria è poca)
+        stato.textContent = 'Preparo Corbetta… (può volerci un minuto)';
+        document.body.classList.add('in-gioco');
+        fase = 'avvio del gioco';
+        // prove: index.html?args=--senza_bagliore%20--scala=0.5 passa opzioni al gioco (come sulla riga di comando)
+        const prova = (new URLSearchParams(location.search).get('args') || '').split(' ').filter((a) => a.startsWith('--'));
+        await engine.start({ args: ['--main-pack', exe + '.pck', '--'].concat(prova) });
+        fase = 'gioco';
+        scaricaResto(manifesto);   // non si aspetta: si gioca intanto
+      } else {
+        fase = 'avvio del gioco';
+        document.body.classList.add('in-gioco');
+        await engine.startGame({});
+      }
+      avvio.style.display = 'none';
+      document.getElementById('canvas').focus();
+    } catch (e) {
+      errore(e);
+    }
+  };
+}());
+</script>
+</body>
+</html>
+
